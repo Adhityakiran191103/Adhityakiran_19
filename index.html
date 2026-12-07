@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Adhitya Kiran Kanakaraj — AI, Data Science, Machine Learning and Analytics portfolio.">
+<meta name="description" content="Adhitya Kiran — MSc Data Science student at EURECOM, interested in AI, machine learning, data science, engineering and research.">
 <title>Adhitya Kiran Kanakaraj | Portfolio</title>
 
 <style>
@@ -17,6 +17,9 @@
   --accent: #823B46;
   --border: #E5D9D0;
   --accent-light: #EAD8D4;
+  /* Shared aliases used by the existing component styles */
+  --line: var(--border);
+  --card: var(--surface);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,13 +37,18 @@ body {
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }
 
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .wrap { width: min(1080px, 88%); margin: auto; }
 
 header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(248,248,246,.94);
+  background: rgba(250,245,239,.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -431,6 +439,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -448,25 +457,25 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
 <div class="wrap hero" id="home">
   <div class="hero-content">
     <div class="eyebrow">
-      AI · Data Science · Machine Learning
+      MSc Data Science · EURECOM · France
     </div>
 
     <h1>
       Adhitya Kiran<br>
-      Solving real-world problems through
-      <em>data and AI.</em>
+      Building useful solutions with
+      <em>AI and data.</em>
     </h1>
 
     <p class="intro">
-      I am currently looking for an internship in Data Science,
-      Artificial Intelligence, Machine Learning, or Data Analytics,
-      where I can apply my technical knowledge to real-world challenges,
-      learn from experienced professionals, and contribute to meaningful
-      projects.
+      I am an MSc student in Computer Science, specialising in Data Science
+      at EURECOM. I am looking for internship opportunities starting in
+      March 2027 across Artificial Intelligence, Data Science, Machine
+      Learning, Data Engineering and software engineering, as well as
+      research-oriented roles.
     </p>
 
     <div class="hero-foot">
-      <span>Computer Science · Data Science</span>
+      <span>Open to internship opportunities · March 2027</span>
     </div>
   </div>
 
@@ -517,29 +526,36 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
       <div>
         <h2>Technical strengths</h2>
         <p class="subhead">
-          Technologies and tools I use to solve real-world problems.
+          A practical toolkit spanning programming, data science, AI and software development.
         </p>
       </div>
     </div>
 
     <div class="skills-grid">
 
-      <!-- Programming & Data Analysis -->
       <div class="skill-card">
-        <h3>Programming & Data Analysis</h3>
+        <h3>Programming Languages</h3>
         <div class="skill-tags">
           <span>Python</span>
+          <span>Java</span>
           <span>SQL</span>
-          <span>Pandas</span>
-          <span>NumPy</span>
-          <span>Jupyter Notebook</span>
-          <span>Matplotlib</span>
-          <span>Seaborn</span>
-          <span>Scikit-learn</span>
+          <span>JavaScript</span>
         </div>
       </div>
 
-      <!-- AI & Machine Learning -->
+      <div class="skill-card">
+        <h3>Data Science & Analytics</h3>
+        <div class="skill-tags">
+          <span>Pandas</span>
+          <span>NumPy</span>
+          <span>Scikit-learn</span>
+          <span>Jupyter Notebook</span>
+          <span>Matplotlib</span>
+          <span>Seaborn</span>
+          <span>Power BI</span>
+        </div>
+      </div>
+
       <div class="skill-card">
         <h3>AI & Machine Learning</h3>
         <div class="skill-tags">
@@ -547,24 +563,34 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
           <span>Deep Learning</span>
           <span>PyTorch</span>
           <span>TensorFlow</span>
-          <span>LLMs</span>
-          <span>Prompt Engineering</span>
+          <span>Neural Networks</span>
         </div>
       </div>
 
-      <!-- Generative AI & RAG -->
       <div class="skill-card">
-        <h3>Generative AI & RAG</h3>
+        <h3>Generative AI & NLP</h3>
         <div class="skill-tags">
+          <span>Large Language Models</span>
           <span>RAG Pipelines</span>
           <span>Embeddings</span>
           <span>FAISS</span>
           <span>LangChain</span>
+          <span>Prompt Engineering</span>
           <span>Vector Databases</span>
         </div>
       </div>
 
-      <!-- Data Engineering -->
+      <div class="skill-card">
+        <h3>Backend & Application Development</h3>
+        <div class="skill-tags">
+          <span>FastAPI</span>
+          <span>Spring Boot</span>
+          <span>Streamlit</span>
+          <span>HTML</span>
+          <span>CSS</span>
+        </div>
+      </div>
+
       <div class="skill-card">
         <h3>Data Engineering</h3>
         <div class="skill-tags">
@@ -577,31 +603,18 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
         </div>
       </div>
 
-      <!-- Databases & Development Tools -->
       <div class="skill-card">
-        <h3>Databases & Development Tools</h3>
+        <h3>Databases & Developer Tools</h3>
         <div class="skill-tags">
           <span>PostgreSQL</span>
           <span>SQLite</span>
           <span>MongoDB</span>
-          <span>Git & GitHub</span>
+          <span>Git</span>
+          <span>GitHub</span>
           <span>Linux</span>
         </div>
       </div>
 
-      <!-- Data Visualisation & Applications -->
-      <div class="skill-card">
-        <h3>Data Visualisation & Applications</h3>
-        <div class="skill-tags">
-          <span>Power BI</span>
-          <span>Streamlit</span>
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-        </div>
-      </div>
-
-      <!-- Cloud Platforms -->
       <div class="skill-card">
         <h3>Cloud Platforms</h3>
         <div class="skill-tags">
@@ -615,72 +628,126 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
 </section>
 
   <section id="projects">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="number">03 / WORK</div>
-        <div>
-          <h2>Selected projects.</h2>
-          <p class="subhead">Experiments and projects across data, AI and machine learning.</p>
-        </div>
-      </div>
-
-      <div class="project-list">
-        <article class="project">
-          <div class="project-num">01</div>
-          <div>
-            <h3>Lightweight RAG Pipeline for Edge Environments</h3>
-            <p>
-              A resource-aware retrieval-augmented generation prototype
-              exploring chunking strategies, embedding models, retrieval
-              performance and constraints relevant to edge deployment.
-            </p>
-            <div class="tags">PYTHON · RAG · EMBEDDINGS · VECTOR SEARCH</div>
-          </div>
-          <a class="project-link" href="https://github.com/Adhityakiran191103" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        </article>
-
-        <article class="project">
-          <div class="project-num">02</div>
-          <div>
-            <h3>Variational Autoencoder (AEVB)</h3>
-            <p>
-              A PyTorch reproduction using MNIST to explore latent-space
-              representations and neural image reconstruction.
-            </p>
-            <div class="tags">PYTORCH · DEEP LEARNING · MNIST</div>
-          </div>
-          <a class="project-link" href="https://github.com/Adhityakiran191103/AEVB_PROJECT" target="_blank" rel="noopener noreferrer">View repository ↗</a>
-        </article>
-
-        <article class="project">
-          <div class="project-num">03</div>
-          <div>
-            <h3>Sign Language Translation</h3>
-            <p>
-              An academic project exploring gesture recognition and
-              translation using Vision Transformers and TrOCR.
-            </p>
-            <div class="tags">COMPUTER VISION · VISION TRANSFORMERS · OCR</div>
-          </div>
-          <span class="project-link">Academic project</span>
-        </article>
-
-        <article class="project">
-          <div class="project-num">04</div>
-          <div>
-            <h3>Decentralized AI Computing</h3>
-            <p>
-              Research into decentralized AI computing with IPFS and
-              peer-to-peer networks, considering security, scalability,
-              cost and reliability.
-            </p>
-            <div class="tags">IPFS · P2P NETWORKS · AI RESEARCH</div>
-          </div>
-          <a class="project-link" href="#publication">Publication ↗</a>
-        </article>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="number">03 / WORK</div>
+      <div>
+        <h2>Selected projects.</h2>
+        <p class="subhead">Applied work across AI engineering, data science, analytics and software development.</p>
       </div>
     </div>
-  </section>
+
+    <div class="project-list">
+      <article class="project">
+        <div class="project-num">01</div>
+        <div>
+          <h3>GridPulse AI — Regional Electricity Demand Analyst</h3>
+          <p>
+            Built a local electricity-demand analysis platform for the
+            Provence-Alpes-Côte d’Azur region. The pipeline combines RTE
+            electricity data and historical weather, transforms the data
+            with dbt and PostgreSQL, compares 24-hour forecasting models,
+            and exposes evidence-backed analysis through a conversational
+            assistant and interactive dashboard.
+          </p>
+          <div class="tags">PYTHON · POSTGRESQL · DBT · DAGSTER · SCIKIT-LEARN · MLFLOW · FASTAPI · STREAMLIT · OLLAMA</div>
+        </div>
+        <a class="project-link" href="https://github.com/Adhityakiran191103/gridpulse-paca" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+      </article>
+
+      <article class="project">
+        <div class="project-num">02</div>
+        <div>
+          <h3>RAG at the Edge — Offline Reference Desk</h3>
+          <p>
+            Developed an offline question-answering reference desk for
+            weather terminology using a reproducible National Weather
+            Service glossary snapshot. Implemented keyword and semantic
+            retrieval, hybrid rank fusion, source-linked evidence and
+            extractive answers, with optional local LLM synthesis.
+          </p>
+          <div class="tags">PYTHON · BM25 · MINILM · FAISS · SQLITE · OLLAMA · DOCKER</div>
+        </div>
+        <a class="project-link" href="https://github.com/Adhityakiran191103/RAG-at-the-Edge" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+      </article>
+
+      <article class="project">
+        <div class="project-num">03</div>
+        <div>
+          <h3>ResumeIQ — AI-Powered ATS Resume Optimizer</h3>
+          <p>
+            Built a resume-analysis application that parses PDF and DOCX
+            files, extracts candidate profiles, analyses job descriptions,
+            estimates resume-to-role compatibility, identifies matched
+            and missing skills, and generates evidence-based improvement
+            suggestions with DOCX and PDF export.
+          </p>
+          <div class="tags">PYTHON · STREAMLIT · PANDAS · NUMPY · PDF/DOCX PROCESSING · PYTEST</div>
+        </div>
+        <a class="project-link" href="https://github.com/Adhityakiran191103/ResumeIQ" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+      </article>
+
+      <article class="project">
+        <div class="project-num">04</div>
+        <div>
+          <h3>Smart E-commerce Intelligence System</h3>
+          <p>
+            Developed an end-to-end retail analytics project using the
+            Online Retail dataset. The workflow covers data cleaning,
+            exploratory analysis, sales and product performance, RFM
+            customer segmentation, inactivity-based churn classification,
+            revenue-at-risk analysis and an interactive business dashboard.
+          </p>
+          <div class="tags">PYTHON · PANDAS · NUMPY · PLOTLY · STREAMLIT · RFM · CUSTOMER ANALYTICS</div>
+        </div>
+        <a class="project-link" href="https://github.com/Adhityakiran191103/smart_ecommerce_intelligence_system" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+      </article>
+
+      <article class="project">
+        <div class="project-num">05</div>
+        <div>
+          <h3>Variational Autoencoder (AEVB)</h3>
+          <p>
+            Reproduced an Auto-Encoding Variational Bayes approach in
+            PyTorch on MNIST, exploring variational inference, latent-space
+            representations and image reconstruction.
+          </p>
+          <div class="tags">PYTHON · PYTORCH · DEEP LEARNING · MNIST · VAE</div>
+        </div>
+        <a class="project-link" href="https://github.com/Adhityakiran191103/AEVB_PROJECT" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="number">04 / RESEARCH</div>
+      <div>
+        <h2>Ongoing semester research.</h2>
+        <p class="subhead">Current academic research and investigation.</p>
+      </div>
+    </div>
+    <div class="project-list">
+      <article class="project">
+        <div class="project-num">01</div>
+        <div>
+          <h3>Selective Rollout Strategies for Reinforcement Learning in Large Language Models</h3>
+          <p>
+            Ongoing semester research investigating selective-rollout
+            strategies for reinforcement learning in large language
+            models. The work focuses on studying rollout selection rules,
+            developing an algorithmic variant and evaluating its
+            behaviour against a baseline.
+          </p>
+          <div class="tags">REINFORCEMENT LEARNING · LARGE LANGUAGE MODELS · EXPERIMENTAL EVALUATION</div>
+        </div>
+        <span class="project-link">Ongoing research</span>
+      </article>
+    </div>
+  </div>
+</section>
 
   <section id="experience">
     <div class="wrap">
@@ -692,29 +759,47 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
         </div>
       </div>
 
-      <div class="timeline">
-        <div class="entry">
-          <h3>Master's in Computer Science — Data Science</h3>
-          <div class="meta">EURECOM · France · 2025 – Present</div>
-          <p>Graduate studies specialising in Data Science.</p>
-        </div>
-        <div class="entry">
-          <h3>AI Intern</h3>
-          <div class="meta">UNIQ Technologies · Chennai · Nov – Dec 2024</div>
-          <p>Worked with Python, AI algorithms, data analysis and workflow automation in a collaborative project environment.</p>
-        </div>
-        <div class="entry">
-          <h3>Data Science Intern</h3>
-          <div class="meta">TRIOs Technologies · Chennai · Jul – Aug 2023</div>
-          <p>Worked on data preprocessing, foundational deep learning models and exploratory analysis using Pandas and Matplotlib.</p>
-        </div>
-        <div class="entry">
-          <h3>B.Tech — Artificial Intelligence and Data Science</h3>
-          <div class="meta">Panimalar Institute of Technology · India · 2021 – 2025</div>
-          <p>Undergraduate foundation in AI and Data Science.</p>
-        </div>
-      </div>
-    </div>
+   
+<div class="timeline">
+  <div class="entry">
+    <h3>Master's in Computer Science — Data Science</h3>
+    <div class="meta">EURECOM · France · 2025 – Present</div>
+    <p>
+      Graduate studies focused on Data Science, machine learning,
+      statistical methods and intelligent data-driven systems.
+    </p>
+  </div>
+
+  <div class="entry">
+    <h3>AI Intern</h3>
+    <div class="meta">UNIQ Technologies · Chennai, India · Nov – Dec 2024</div>
+    <p>
+      Gained practical experience with Python, AI algorithms,
+      data analysis and workflow automation in a collaborative
+      project environment.
+    </p>
+  </div>
+
+  <div class="entry">
+    <h3>Data Science Intern</h3>
+    <div class="meta">TRIOs Technologies · Chennai, India · Jul – Aug 2023</div>
+    <p>
+      Worked on data preprocessing, exploratory data analysis
+      and foundational deep learning models using Python,
+      Pandas and Matplotlib.
+    </p>
+  </div>
+
+  <div class="entry">
+    <h3>B.Tech — Artificial Intelligence and Data Science</h3>
+    <div class="meta">Panimalar Institute of Technology · India · 2021 – 2025</div>
+    <p>
+      Undergraduate studies establishing a foundation in
+      Artificial Intelligence, Data Science and computing.
+    </p>
+  </div>
+</div>
+   
   </section>
 
   <section id="publication">
@@ -764,9 +849,11 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
       <div>
         <h2>Let's connect</h2>
         <p class="subhead">
-          I am currently looking for internship opportunities in
-          Data Science, Artificial Intelligence, Machine Learning,
-          and Data Analytics.
+           Open to internship opportunities starting March 2027
+           in Artificial Intelligence, Machine Learning, Data Science,
+           Data Engineering and Research. Interested in building
+           practical solutions to real-world problems through
+           data-driven technologies.
         </p>
       </div>
     </div>
@@ -788,7 +875,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
       <div>
         <strong>Phone</strong>
         <p>
-          <a href="tel:+33746370930">+33 0746370930</a>
+          <a href="tel:+33746370930">+33 7 46 37 09 30</a>
         </p>
         <a class="btn" href="tel:+33746370930">
           Call me ↗
