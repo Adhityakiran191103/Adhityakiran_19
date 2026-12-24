@@ -1048,7 +1048,7 @@ footer { border-color: var(--border); }
     let activeFilter = "all";
     function filterProjects() {
       const term = (search?.value || "").trim().toLowerCase();
-      cards.forEach(card => { const categories = (card.dataset.category || "").split(/\\s+/); const categoryMatch = activeFilter === "all" || categories.includes(activeFilter); const textMatch = card.textContent.toLowerCase().includes(term); card.hidden = !(categoryMatch && textMatch); });
+      cards.forEach(card => { const categories = (card.dataset.category || "").split(/\s+/); const categoryMatch = activeFilter === "all" || categories.includes(activeFilter); const textMatch = card.textContent.toLowerCase().includes(term); card.hidden = !(categoryMatch && textMatch); });
     }
     filterButtons.forEach(button => button.addEventListener("click", () => { activeFilter = button.dataset.filter; filterButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button))); filterProjects(); }));
     search?.addEventListener("input", filterProjects);
