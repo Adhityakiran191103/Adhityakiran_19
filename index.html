@@ -425,6 +425,81 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
   gap: 32px;
 }
  
+
+/* ===== Interactive portfolio enhancement layer ===== */
+:root {
+  --bg: #07131d;
+  --surface: #0e202d;
+  --text: #edf5f5;
+  --muted: #9db1b8;
+  --accent: #16d6c3;
+  --border: rgba(159, 195, 199, .17);
+  --accent-light: rgba(22,214,195,.13);
+  --line: var(--border);
+  --card: rgba(14,32,45,.88);
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--text); }
+header { background: rgba(7,19,29,.82); border-color: var(--border); }
+.logo span, h1 em, .eyebrow, .number, .project-num, .tags, .entry .meta { color: var(--accent); }
+a:hover { color: var(--accent); }
+.btn { border-color: rgba(22,214,195,.55); border-radius: 999px; }
+.btn.primary, .resume-btn { background: var(--accent); color: #04201f; border-color: var(--accent); }
+.btn:hover { background: #8af8ed; color: #04201f; border-color: #8af8ed; transform: translateY(-2px); }
+.skill-card, .pub, .cert, .project { transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+.skill-card { background: linear-gradient(145deg, rgba(17,42,55,.96), rgba(10,27,39,.94)); border-color: var(--border); border-radius: 16px; }
+.skill-card:hover, .cert:hover, .pub:hover { transform: translateY(-5px); border-color: rgba(22,214,195,.6); }
+#skills .skill-tags span { border-color: rgba(22,214,195,.23); background: rgba(22,214,195,.055); color: #d7f8f4; transition: .2s; }
+#skills .skill-tags span:hover { background: var(--accent); color: #04201f; transform: translateY(-2px); }
+.project { border-color: var(--border); padding: 32px 18px; border-radius: 14px; }
+.project:hover { background: rgba(22,214,195,.035); border-color: rgba(22,214,195,.45); transform: translateX(4px); }
+.project-link { color: var(--accent); }
+.hero-photo img { border: 3px solid rgba(22,214,195,.7); box-shadow: 0 0 0 10px rgba(22,214,195,.055), 0 25px 80px rgba(0,0,0,.32); }
+.hero { min-height: 490px; }
+.hero h1 { font-size: clamp(42px, 5vw, 66px); max-width: 760px; }
+.hero .intro { font-size: 15px; }
+.hero-foot { border-color: var(--border); }
+section { border-color: var(--border); }
+.pub, .cert { background: var(--surface); border-color: var(--border); border-radius: 14px; }
+.timeline { border-color: var(--border); }
+.entry:before { box-shadow: 0 0 0 5px rgba(22,214,195,.1); }
+footer { border-color: var(--border); }
+/* Scroll progress and reveal motion */
+#scroll-progress { position: fixed; inset: 0 auto auto 0; height: 3px; width: 0; z-index: 100; background: var(--accent); box-shadow: 0 0 12px rgba(22,214,195,.6); }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.nav a.active { color: var(--accent); }
+.nav-toggle { display:none; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:10px; padding:8px 11px; cursor:pointer; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+.hero-actions .btn { padding:12px 19px; }
+.availability { display:inline-flex; align-items:center; gap:9px; color:#b9d1d1; font-size:12px; letter-spacing:.03em; margin-top:20px; }
+.availability:before { content:""; width:8px; height:8px; border-radius:50%; background:#35e4a4; box-shadow:0 0 0 5px rgba(53,228,164,.12); }
+.project-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin:0 0 18px; }
+.project-filters { display:flex; gap:8px; flex-wrap:wrap; }
+.filter-btn { border:1px solid var(--border); background:transparent; color:var(--muted); border-radius:999px; padding:8px 13px; font:inherit; font-size:11px; cursor:pointer; transition:.2s; }
+.filter-btn:hover,.filter-btn[aria-pressed="true"] { background:var(--accent); color:#04201f; border-color:var(--accent); }
+.project-search { min-width:min(100%,230px); border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:9px 14px; font:inherit; font-size:12px; }
+.project[hidden] { display:none !important; }
+.project-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.copy-email { cursor:pointer; background:transparent; border:0; color:var(--accent); font:inherit; font-size:12px; text-decoration:underline; text-underline-offset:3px; }
+#back-to-top { position:fixed; right:22px; bottom:22px; z-index:30; width:44px; height:44px; border:1px solid rgba(22,214,195,.45); border-radius:50%; background:var(--surface); color:var(--accent); font-size:20px; cursor:pointer; opacity:0; pointer-events:none; transform:translateY(8px); transition:.25s; }
+#back-to-top.visible { opacity:1; pointer-events:auto; transform:translateY(0); }
+#toast { position:fixed; left:50%; bottom:26px; transform:translate(-50%,15px); opacity:0; pointer-events:none; z-index:110; padding:10px 16px; border:1px solid rgba(22,214,195,.35); border-radius:999px; background:#102a35; color:#eafffc; font-size:12px; transition:.25s; }
+#toast.show { opacity:1; transform:translate(-50%,0); }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } .reveal { opacity:1; transform:none; } }
+@media (max-width:760px) {
+  .nav { flex-direction:row; align-items:center; flex-wrap:wrap; }
+  .nav-toggle { display:block; margin-left:auto; }
+  nav { display:none; width:100%; padding:10px 0 5px; gap:15px 20px; }
+  nav.open { display:flex; }
+  .resume-btn { font-size:10px; padding:8px 11px; }
+  .hero { min-height:0; }
+  .hero h1 { font-size:clamp(38px,9vw,54px); }
+  .project { transform:none !important; }
+  .project-toolbar { align-items:stretch; }
+  .project-search { width:100%; }
+}
+
 </style>
 </head>
 
@@ -435,12 +510,15 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
   <div class="wrap nav">
     <a class="logo" href="#home">Adhitya Kiran<span>.</span></a>
 
-    <nav aria-label="Main navigation">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu ☰</button>
+    <nav id="primary-nav" aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
         <a href="#research">Research</a>
       <a href="#experience">Experience</a>
+      <a href="#publication">Publication</a>
+      <a href="#certifications">Certificates</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -459,6 +537,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
     <div class="eyebrow">
       MSc Data Science · EURECOM · France
     </div>
+    <div class="availability">Available for internships · March 2027</div>
 
     <h1>
       Adhitya Kiran<br>
@@ -474,6 +553,11 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
       research-oriented roles.
     </p>
 
+    <div class="hero-actions">
+      <a class="btn primary" href="#projects">Explore my work ↓</a>
+      <a class="btn" href="mailto:adhityakiran10@gmail.com">Let’s connect ↗</a>
+      <a class="btn" href="Adhitya_Kanakaraj_Resume.pdf" target="_blank" rel="noopener noreferrer">View CV ↗</a>
+    </div>
     <div class="hero-foot">
       <span>Open to internship opportunities · March 2027</span>
     </div>
@@ -637,8 +721,17 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
       </div>
     </div>
 
+    <div class="project-toolbar">
+      <div class="project-filters" role="group" aria-label="Filter projects">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All work</button>
+        <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI / ML</button>
+        <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Data & analytics</button>
+        <button class="filter-btn" type="button" data-filter="engineering" aria-pressed="false">Engineering</button>
+      </div>
+      <input class="project-search" type="search" id="project-search" placeholder="Search projects…" aria-label="Search projects">
+    </div>
     <div class="project-list">
-      <article class="project">
+      <article class="project" data-category="data engineering">
         <div class="project-num">01</div>
         <div>
           <h3>GridPulse AI — Regional Electricity Demand Analyst</h3>
@@ -655,7 +748,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
         <a class="project-link" href="https://github.com/Adhityakiran191103/gridpulse-paca" target="_blank" rel="noopener noreferrer">View repository ↗</a>
       </article>
 
-      <article class="project">
+      <article class="project" data-category="ai engineering">
         <div class="project-num">02</div>
         <div>
           <h3>RAG at the Edge — Offline Reference Desk</h3>
@@ -671,7 +764,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
         <a class="project-link" href="https://github.com/Adhityakiran191103/RAG-at-the-Edge" target="_blank" rel="noopener noreferrer">View repository ↗</a>
       </article>
 
-      <article class="project">
+      <article class="project" data-category="ai data">
         <div class="project-num">03</div>
         <div>
           <h3>ResumeIQ — AI-Powered ATS Resume Optimizer</h3>
@@ -687,7 +780,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
         <a class="project-link" href="https://github.com/Adhityakiran191103/ResumeIQ" target="_blank" rel="noopener noreferrer">View repository ↗</a>
       </article>
 
-      <article class="project">
+      <article class="project" data-category="data">
         <div class="project-num">04</div>
         <div>
           <h3>Smart E-commerce Intelligence System</h3>
@@ -703,7 +796,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
         <a class="project-link" href="https://github.com/Adhityakiran191103/smart_ecommerce_intelligence_system" target="_blank" rel="noopener noreferrer">View repository ↗</a>
       </article>
 
-      <article class="project">
+      <article class="project" data-category="ai">
         <div class="project-num">05</div>
         <div>
           <h3>Variational Autoencoder (AEVB)</h3>
@@ -752,7 +845,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
   <section id="experience">
     <div class="wrap">
       <div class="section-head">
-        <div class="number">04 / JOURNEY</div>
+        <div class="number">05 / JOURNEY</div>
         <div>
           <h2>Experience & education.</h2>
           <p class="subhead">The experiences that have shaped my technical foundation.</p>
@@ -805,7 +898,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
   <section id="publication">
     <div class="wrap">
       <div class="section-head">
-        <div class="number">05 / RESEARCH</div>
+        <div class="number">06 / RESEARCH</div>
         <div>
           <h2>Research & publication.</h2>
           <p class="subhead">Exploring ideas beyond the classroom.</p>
@@ -826,7 +919,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
   <section id="certifications">
     <div class="wrap">
       <div class="section-head">
-        <div class="number">06 / LEARNING</div>
+        <div class="number">07 / LEARNING</div>
         <div>
           <h2>Certifications.</h2>
           <p class="subhead">Additional learning and professional development.</p>
@@ -845,7 +938,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
 <section id="contact">
   <div class="wrap">
     <div class="section-head">
-      <div class="number">07 / CONTACT</div>
+      <div class="number">08 / CONTACT</div>
       <div>
         <h2>Let's connect</h2>
         <p class="subhead">
@@ -866,6 +959,7 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
           <a href="mailto:adhityakiran10@gmail.com">
             adhityakiran10@gmail.com
           </a>
+          <button class="copy-email" type="button" data-copy="adhityakiran10@gmail.com">Copy email address</button>
         </p>
         <a class="btn" href="mailto:adhityakiran10@gmail.com">
           Send me an email ↗
@@ -920,7 +1014,72 @@ footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted)
     </div>
   </div>
 </section>
+</main>
 
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> Adhitya Kiran Kanakaraj</span><span>Designed with curiosity · Built for the web</span></div></footer>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <button id="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+  (() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    const notify = (message) => { toast.textContent = message; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2200); };
 
+    // Mobile navigation
+    const menuButton = document.querySelector(".nav-toggle");
+    const nav = document.getElementById("primary-nav");
+    menuButton?.addEventListener("click", () => { const opened = nav.classList.toggle("open"); menuButton.setAttribute("aria-expanded", String(opened)); menuButton.textContent = opened ? "Close ×" : "Menu ☰"; });
+    nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => { nav.classList.remove("open"); menuButton?.setAttribute("aria-expanded", "false"); if(menuButton) menuButton.textContent = "Menu ☰"; }));
+
+    // Reveal sections as they enter the viewport
+    const revealTargets = document.querySelectorAll("main section, .hero-content, .hero-photo");
+    revealTargets.forEach(el => el.classList.add("reveal"));
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add("is-visible"); revealObserver.unobserve(entry.target); } }), { threshold: 0.12 });
+      revealTargets.forEach(el => revealObserver.observe(el));
+    } else { revealTargets.forEach(el => el.classList.add("is-visible")); }
+
+    // Project category filters + text search
+    const cards = [...document.querySelectorAll("#projects .project")];
+    const filterButtons = [...document.querySelectorAll(".filter-btn")];
+    const search = document.getElementById("project-search");
+    let activeFilter = "all";
+    function filterProjects() {
+      const term = (search?.value || "").trim().toLowerCase();
+      cards.forEach(card => { const categories = (card.dataset.category || "").split(/\s+/); const categoryMatch = activeFilter === "all" || categories.includes(activeFilter); const textMatch = card.textContent.toLowerCase().includes(term); card.hidden = !(categoryMatch && textMatch); });
+    }
+    filterButtons.forEach(button => button.addEventListener("click", () => { activeFilter = button.dataset.filter; filterButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button))); filterProjects(); }));
+    search?.addEventListener("input", filterProjects);
+
+    // Copy-to-clipboard contact action
+    document.querySelectorAll("[data-copy]").forEach(button => button.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(button.dataset.copy); notify("Email address copied"); }
+      catch { notify("Copy is unavailable — select the email address instead"); }
+    }));
+
+    // Scroll progress, active navigation, and back-to-top
+    const progress = document.getElementById("scroll-progress");
+    const topButton = document.getElementById("back-to-top");
+    const navLinks = [...document.querySelectorAll("#primary-nav a")];
+    const sections = [...document.querySelectorAll("main section[id], #home")];
+    let ticking = false;
+    function updateScrollUI() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0) + "%";
+      topButton.classList.toggle("visible", window.scrollY > 500);
+      ticking = false;
+    }
+    window.addEventListener("scroll", () => { if(!ticking) { window.requestAnimationFrame(updateScrollUI); ticking = true; } }, { passive: true });
+    topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+    if ("IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting) { navLinks.forEach(link => link.classList.toggle("active", link.hash === "#" + entry.target.id)); } }), { rootMargin: "-25% 0px -65% 0px" });
+      sections.forEach(section => sectionObserver.observe(section));
+    }
+    updateScrollUI();
+    const yearNode = document.getElementById("year"); if (yearNode) yearNode.textContent = new Date().getFullYear();
+  })();
+  </script>
 </body>
 </html>
